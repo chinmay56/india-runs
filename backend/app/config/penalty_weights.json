@@ -1,0 +1,8 @@
+{
+  "consulting_only_career":      -20,
+  "inactive_candidate":          -15,
+  "career_mismatch":             -20,
+  "long_notice_period":          -10,
+  "profile_inconsistency":       -20,
+  "skill_career_contradiction":  -15
+}

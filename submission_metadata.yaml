@@ -1,0 +1,55 @@
+team_name: "TalentLens-AI"
+
+primary_contact:
+  name: "Chinmay"
+  email: "chinmay@example.com"
+  phone: "+91-9999999999"
+
+team_members:
+  - name: "Chinmay"
+    email: "chinmay@example.com"
+    role: "Team Lead / ML Engineer"
+
+github_repo: "https://github.com/chinmay/talentlens-ai"
+
+sandbox_link: "http://localhost:3000"
+
+reproduce_command: "python rank.py --candidates ./India_runs_data_and_ai_challenge/candidates.jsonl --out ./backend/data/submissions/submission.csv"
+
+compute:
+  platform: "Windows 11 Local"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Kiro AI"
+  - "Claude"
+
+ai_usage_summary: |
+  Used Kiro AI (Claude-based) for code generation, architecture review, and debugging.
+  All candidate data was processed locally. No candidate data was sent to any LLM.
+  Ranking logic, evidence engine, reward/penalty engine written with AI assistance.
+
+methodology_summary: |
+  TalentLens AI is an evidence-based candidate ranking system. It reads career history
+  the way a recruiter does — scanning job descriptions for domain signals rather than
+  matching skill tags. Core components: Evidence Engine (career-text keyword extraction),
+  Reward Engine (10 evidence-backed reward signals), Penalty Engine (6 penalty signals
+  for mismatches and inconsistencies), Behavior Intelligence (7 recruiter engagement
+  signals), Consistency Detector (timeline/experience validation), Semantic Similarity
+  (sentence-transformers/all-MiniLM-L6-v2 cosine similarity to JD), and Confidence
+  Engine (multi-signal confidence score). Weighted composite scoring with
+  explainable per-candidate reasoning. CPU-only, no cloud dependencies.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: false
+  reproduction_tested: true

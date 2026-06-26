@@ -1,0 +1,12 @@
+{
+  "retrieval_experience":      20,
+  "ranking_experience":        15,
+  "recommendation_experience": 15,
+  "production_ml_experience":  15,
+  "product_company_experience":10,
+  "embeddings_experience":     10,
+  "python_experience":         10,
+  "open_to_work":               5,
+  "high_recruiter_response":    5,
+  "high_interview_completion":  5
+}
