@@ -24,66 +24,61 @@ export function Nav() {
   const ranksReady = !!health && health.rankings_available > 0;
 
   return (
-    <aside className="w-60 shrink-0 flex flex-col border-r border-line"
-      style={{ minHeight: "100vh", background: "linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%)" }}>
-
-      {/* Accent stripe at top */}
-      <div className="h-0.5 w-full" style={{ background: "linear-gradient(90deg, #2563eb 0%, #7c3aed 100%)" }} />
+    <aside className="w-56 shrink-0 flex flex-col border-r border-slate-200"
+      style={{ minHeight: "100vh", background: "#fff" }}>
 
       {/* Logo */}
-      <div className="px-5 py-4 border-b border-line">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 relative overflow-hidden"
-            style={{ background: "linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)", boxShadow: "0 4px 14px rgba(37,99,235,0.35)" }}>
-            {/* shine */}
-            <div className="absolute inset-0 opacity-30" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 60%)" }} />
-            <span className="relative text-white text-xs font-bold tracking-tight">TL</span>
+      <div className="px-5 py-5 border-b border-slate-100">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+            style={{ background: "rgb(37,99,235)" }}>
+            <span className="text-white text-[11px] font-bold tracking-tight">TL</span>
           </div>
           <div>
-            <p className="text-sm font-bold text-ink leading-tight tracking-tight">TalentLens</p>
-            <p className="text-[10px] text-ink-3 font-medium tracking-[0.12em] uppercase">Recruiter AI</p>
+            <p className="text-sm font-bold text-slate-900 leading-tight">TalentLens</p>
+            <p className="text-[10px] text-slate-400 font-medium">Recruiter AI</p>
           </div>
         </div>
       </div>
 
       {/* Status */}
-      <div className="px-4 py-3 border-b border-line space-y-1.5">
+      <div className="px-4 py-3 border-b border-slate-100 space-y-1.5">
         <Pill on={dataReady}  label={dataReady  ? `${health!.candidates_loaded.toLocaleString()} candidates` : "No data loaded"} />
         <Pill on={ranksReady} label={ranksReady ? `${health!.rankings_available} ranked` : "Rankings pending"} />
         {dataReady && !ranksReady && (
-          <Link href="/upload" className="block text-[10px] text-blue font-semibold hover:underline pl-3 mt-0.5">Run ranking →</Link>
+          <Link href="/upload" className="block text-[11px] text-blue-600 font-semibold hover:underline pl-2.5 mt-0.5">
+            Run ranking →
+          </Link>
         )}
       </div>
 
       {/* Links */}
-      <nav className="flex-1 py-3 px-2.5 space-y-0.5">
+      <nav className="flex-1 py-2 px-2">
         {links.map(({ href, label, icon: Icon }) => {
           const active = path.startsWith(href);
           return (
-            <Link key={href} href={href} className="relative block group">
+            <Link key={href} href={href} className="relative block group mb-0.5">
               {active && (
-                <motion.div layoutId="nav-pill" className="absolute inset-0 rounded-xl"
-                  style={{ background: "linear-gradient(135deg, rgba(37,99,235,0.1) 0%, rgba(124,58,237,0.06) 100%)", border: "1px solid rgba(37,99,235,0.15)" }}
+                <motion.div layoutId="nav-pill" className="absolute inset-0 rounded-lg bg-blue-50"
                   transition={{ type: "spring", stiffness: 500, damping: 40 }} />
               )}
               <span className={cn(
-                "relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors duration-100",
-                active ? "text-blue font-semibold" : "text-ink-2 hover:text-ink hover:bg-black/[0.03]"
+                "relative flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] transition-colors",
+                active ? "text-blue-600 font-semibold" : "text-slate-500 hover:text-slate-800 hover:bg-slate-50"
               )}>
-                <Icon className={cn("w-[17px] h-[17px] shrink-0 transition-colors", active ? "text-blue" : "text-ink-3 group-hover:text-ink-2")} />
+                <Icon className={cn("w-4 h-4 shrink-0", active ? "text-blue-600" : "text-slate-400 group-hover:text-slate-500")} />
                 {label}
-                {active && (
-                  <span className="ml-auto w-1.5 h-1.5 rounded-full bg-blue/60 shrink-0" />
-                )}
               </span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="px-5 py-4 border-t border-line flex items-center justify-between">
-        <p className="text-[10px] text-ink-3/50 font-medium">© 2025 TalentLens AI</p>
-        <div className="w-1.5 h-1.5 rounded-full bg-ok/70" title="System online" />
+      <div className="px-5 py-4 border-t border-slate-100">
+        <div className="flex items-center gap-1.5">
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <p className="text-[11px] text-slate-400">System online</p>
+        </div>
       </div>
     </aside>
   );
@@ -92,10 +87,10 @@ export function Nav() {
 function Pill({ on, label }: { on: boolean; label: string }) {
   return (
     <div className={cn(
-      "flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors",
-      on ? "bg-ok/[0.08] text-ok" : "text-ink-3 bg-black/[0.02]"
+      "flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[11px] font-medium",
+      on ? "bg-emerald-50 text-emerald-700" : "bg-slate-50 text-slate-400"
     )}>
-      <span className={cn("w-1.5 h-1.5 rounded-full shrink-0 transition-colors", on ? "bg-ok" : "bg-ink-3/30")} />
+      <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", on ? "bg-emerald-500" : "bg-slate-300")} />
       {label}
     </div>
   );

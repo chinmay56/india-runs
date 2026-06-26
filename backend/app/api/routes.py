@@ -149,8 +149,6 @@ async def get_candidate(candidate_id: str):
 @router.get("/top-candidates", response_model=TopCandidatesResponse)
 async def top_candidates(limit: int = 10):
     results = ctrl.get_results()
-    if not results:
-        raise HTTPException(status_code=404, detail="No ranking results available")
     return TopCandidatesResponse(candidates=[_summary_from_row(r) for r in results[:limit]])
 
 
@@ -159,7 +157,10 @@ async def top_candidates(limit: int = 10):
 async def analytics():
     results = ctrl.get_results()
     if not results:
-        raise HTTPException(status_code=404, detail="No ranking results available")
+        return AnalyticsResponse(
+            total_candidates=0, average_score=0, top_score=0,
+            high_risk_count=0, score_distribution=[], recommendation_breakdown={}
+        )
 
     scores = [r.final_score for r in results]
     buckets = [

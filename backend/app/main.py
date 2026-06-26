@@ -59,8 +59,10 @@ class LoadDataRequest(BaseModel):
 
 @app.post("/load-data")
 async def load_data(request: LoadDataRequest):
+    import asyncio
     try:
-        n = ctrl.load_data(request.path)
+        loop = asyncio.get_event_loop()
+        n = await loop.run_in_executor(None, ctrl.load_data, request.path)
         return {"loaded": n, "path": request.path, "status": "ok"}
     except FileNotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))

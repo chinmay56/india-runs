@@ -15,7 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <div className="flex min-h-screen">
             <Nav />
-            <main className="flex-1 px-8 py-7 overflow-auto">{children}</main>
+            <main className="flex-1 px-8 py-7 overflow-auto min-h-screen">
+              {children}
+            </main>
           </div>
         </Providers>
       </body>

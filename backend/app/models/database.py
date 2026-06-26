@@ -7,12 +7,10 @@ import os
 from sqlalchemy import create_engine, Column, String, Float, Integer, JSON
 from sqlalchemy.orm import DeclarativeBase, Session
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql+psycopg2://postgres:989081@localhost:5432/talentlens"
-)
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./talentlens.db")
 
-engine = create_engine(DATABASE_URL, pool_pre_ping=True, connect_args={"options": "-c statement_timeout=30000"})
+_connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+engine = create_engine(DATABASE_URL, connect_args=_connect_args)
 
 
 class Base(DeclarativeBase):

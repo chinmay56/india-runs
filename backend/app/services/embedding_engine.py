@@ -34,7 +34,7 @@ def _get_model() -> SentenceTransformer:
     global _model
     if _model is None:
         logger.info("Loading embedding model: %s", _MODEL_NAME)
-        _model = SentenceTransformer(_MODEL_NAME)
+        _model = SentenceTransformer(_MODEL_NAME, local_files_only=True)
     return _model
 
 
